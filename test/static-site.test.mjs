@@ -10,6 +10,7 @@ const stylesPath = new URL("../author-site/dist/styles.css", import.meta.url);
 const robotsPath = new URL("../author-site/dist/robots.txt", import.meta.url);
 const sitemapPath = new URL("../author-site/dist/sitemap.xml", import.meta.url);
 const llmsPath = new URL("../author-site/dist/llms.txt", import.meta.url);
+const bookPath = new URL("../author-site/dist/books/the-mercy-of-ruin/index.html", import.meta.url);
 
 test("homepage exposes the real contact address and lore journey", async () => {
   const html = await readFile(homePath, "utf8");
@@ -25,8 +26,9 @@ test("homepage exposes the real contact address and lore journey", async () => {
 });
 
 test("search and AI discovery signals describe the author, book, and canonical pages", async () => {
-  const [home, lore, eladria, robots, sitemap, llms] = await Promise.all([
+  const [home, book, lore, eladria, robots, sitemap, llms] = await Promise.all([
     readFile(homePath, "utf8"),
+    readFile(bookPath, "utf8"),
     readFile(lorePath, "utf8"),
     readFile(eladriaPath, "utf8"),
     readFile(robotsPath, "utf8"),
@@ -34,21 +36,36 @@ test("search and AI discovery signals describe the author, book, and canonical p
     readFile(llmsPath, "utf8")
   ]);
 
-  for (const html of [home, lore, eladria]) {
+  for (const html of [home, book, lore, eladria]) {
     assert.match(html, /name="robots" content="index, follow, max-image-preview:large/);
     assert.match(html, /type="application\/ld\+json"/);
     assert.match(html, /https:\/\/michaeleidson\.com\/#author/);
   }
-  assert.match(home, /"@id": "https:\/\/michaeleidson\.com\/#book"/);
+  assert.match(book, /"@id": "https:\/\/michaeleidson\.com\/books\/the-mercy-of-ruin\/#book"/);
+  assert.match(book, /"datePublished": "2026-10-29"/);
+  assert.match(book, /"propertyID": "ASIN"/);
+  assert.doesNotMatch(book, /"isbn"|"publisher"/i);
   assert.match(home, /"@type": "BookSeries"/);
   assert.match(home, /"@type": "ReadAction"/);
   assert.match(home, /adult epic fantasy novel with a frontier setting/i);
   assert.match(robots, /User-agent: OAI-SearchBot[\s\S]*Allow: \/[\s\S]*Sitemap: https:\/\/michaeleidson\.com\/sitemap\.xml/);
-  for (const url of ["https://michaeleidson.com/", "https://michaeleidson.com/eladria/", "https://michaeleidson.com/lore/"]) {
+  for (const url of ["https://michaeleidson.com/", "https://michaeleidson.com/books/the-mercy-of-ruin/", "https://michaeleidson.com/eladria/", "https://michaeleidson.com/lore/"]) {
     assert.match(sitemap, new RegExp(`<loc>${url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</loc>`));
   }
   assert.match(llms, /The Mercy of Ruin/);
   assert.match(llms, /emotion-powered magic system called Emonancy/);
+});
+
+test("IndexNow ownership key and submission script stay aligned", async () => {
+  const [keyFile, script, packageJson] = await Promise.all([
+    readFile(new URL("../author-site/dist/57b227d114f04940a8db55c2b518b3fa.txt", import.meta.url), "utf8"),
+    readFile(new URL("../scripts/submit-indexnow.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../package.json", import.meta.url), "utf8")
+  ]);
+  assert.equal(keyFile.trim(), "57b227d114f04940a8db55c2b518b3fa");
+  assert.match(script, /https:\/\/api\.indexnow\.org\/indexnow/);
+  assert.match(script, /const key = "57b227d114f04940a8db55c2b518b3fa"/);
+  assert.match(packageJson, /wrangler deploy && npm run indexnow/);
 });
 
 test("Eladria explorer exposes an interactive map, artifacts, and spoiler-light characters", async () => {

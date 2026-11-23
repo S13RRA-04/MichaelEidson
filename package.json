@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "deploy": "wrangler deploy",
+    "deploy": "wrangler deploy && npm run indexnow",
     "deploy:check": "wrangler deploy --dry-run",
+    "indexnow": "node scripts/submit-indexnow.mjs",
     "mapwright:sync": "node scripts/export-mapwright-atlas.mjs Mapwright/the-ruin-of-nations.json author-site/dist/eladria/eladria-ruin-of-nations.png && node scripts/sync-mapwright-atlas.mjs Mapwright/the-ruin-of-nations.json author-site/dist/eladria/mapwright-book2.js",
     "test": "node --test"
   },
