@@ -1,0 +1,257 @@
+MAPWRIGHT
+=========
+
+1. Double-click Mapwright.exe. It opens Mapwright in its own window, with
+   the compass-rose icon. The first time, it also adds Mapwright to your
+   Start menu, so after that you can launch it from Start or by searching
+   "Mapwright", wherever the exe lives. Put the exe wherever you like
+   (e.g. Documents\Mapwright); if you move it, the Start menu entry
+   follows on the next launch.
+   Windows may warn that the app is from an unknown publisher (it is not
+   code-signed): click "More info", then "Run anyway". It only asks once.
+   It needs Microsoft Edge WebView2, which Windows 10 and 11 already have;
+   if it is missing, Mapwright offers to open in your browser instead.
+   Your autosave lives in %LOCALAPPDATA%\Mapwright.
+   Mapwright.html still works too: double-click it to use Mapwright in
+   Chrome or Edge (it keeps a separate autosave from the exe).
+
+2. To open your world, click Open (top bar) and choose
+   frostmyr-to-everblight.json.
+
+3. Save writes an editable .json map to your Downloads folder.
+   Export PNG writes a finished image at the resolution chosen under
+   Page & print > Export resolution (screen, or print at 150/300/600 DPI).
+
+Your work also autosaves in the browser, so closing the tab and opening
+Mapwright.html again picks up where you left off (same browser only).
+
+Finding your way around
+  Left: every tool by name, grouped (Land & sea, Routes, Towns, Places,
+  Realms, Battles, Lettering), each with its shortcut key.
+  Above the map: the tool you have, how to use it in one line, and its
+  settings. "How it works" opens the longer help.
+  Right: tabs. Selected (whatever you clicked on), Style (period look),
+  Map & page (subtitle, scale, legend, page size, export), Atlas.
+  New map (top bar): a generated world, a blank world, a generated town
+  or city, or a blank town plan, added to your atlas.
+  Esc steps back: closes a menu, deselects, then returns to Select.
+  Press ? (or the keyboard button, top right) for every shortcut.
+
+Eraser (X): brush over things to remove them. Choose Everything, or
+  only places, names, roads and rivers, buildings, or borders.
+Measure (Q): click along a journey, double-click to finish. Clicks
+  near a town land on it, and the route follows the roads between
+  stops ("Follow roads"). The bar shows the distance, how much of it is
+  rough ground, and the days on foot, on horseback, by wagon and under
+  sail (and by train if the map has railways). "Miles a day" sets this
+  world's own paces; they're saved with the map. "Rough ground is
+  slower" counts mountains double, and hills, marsh and snow 1.5 times.
+
+Building a town
+  Quickest: New map > Town or city plan. Pick a layout (Organic, Planned
+  grid, River crossing, Port, Hill fort, Crossroads), a size, and which
+  districts it has (market, houses, noble, poor, temple, docks, crafts).
+  By hand: Streets (S), choose Main street, draw two or three main
+  streets, then press "Fill in side streets and buildings".
+  Districts (D): drag round part of the town to make it a noble quarter,
+  poor quarter, docks... Its buildings are rebuilt to suit.
+  Walls (W): draw the wall straight across the streets; gates open where
+  the streets pass through, and buildings under the wall are cleared.
+
+Building a battle
+  Quickest: New map > Battle from a brief. Pick the kind of fight
+  (pitched battle, river crossing, holding a ridge, siege, ambush, fight
+  for a village), the ground, and the two sides: names, colours and how
+  many infantry, cavalry and guns. You get a first draft with both sides
+  deployed and two phases: the opening positions and the attack.
+  Formations (Y): pick a force colour and name, a formation (line,
+  column, wedge, square) and the units, then drag along the front. The
+  units line up facing the enemy, numbered 1st, 2nd, 3rd...
+  Battlefield (Z): hedges, stone walls, palisades, trenches, ramparts,
+  ridge crests, woods and earthworks. Fords are in Places (M).
+  Phases: the strip over the map. "+ Next phase" copies where everyone
+  stands; move them on and draw that phase's arrows. Click a phase to go
+  back to it. "Export every phase" saves one picture per phase.
+
+Find a place: Ctrl+F (or the box at the top), type part of a name,
+  press Enter. The map moves to it and selects it.
+Layers (button at the bottom left of the map): untick names, roads,
+  borders and so on to hide them while you work. Hidden things can't be
+  clicked or erased. Exports always include everything.
+
+Handy keys
+  V select   X eraser   Q measure   B land   E water   C coastline   G biomes   R river
+  O roads    L railway   S streets   W walls   U buildings   A squares
+  M places   F mountains & trees   I units   J compass & key
+  D districts   Y formations   Z battlefield
+  P border   N territory   K movement arrow   T text   H pan
+  [ ] brush size   Ctrl+Z undo   Ctrl+Shift+Z redo   Ctrl+S save   0 fit page
+  Hold Space and drag to pan from any tool. Scroll to zoom.
+
+Rivers (R): draw a river into a sea or lake and it opens into an estuary
+that blends into the water. End one river near another and it flows in.
+
+To make a town: New map > Town or city plan > Create map. Or draw your
+own: New map > Blank town plan, then Streets (S): drag each street and
+the buildings fill in along it. Add Walls (W) and Squares (A); use the
+Buildings brush (U) to add or clear buildings afterwards.
+
+Maps for a book
+  Page & print > Page size: pick a book page (e.g. 6 x 9 in) or a two-page
+  spread, choose Portrait or Landscape, then Apply page. "Existing map"
+  decides whether your current map is scaled to fit, scaled to fill, or
+  kept at its size (cropped or extended with sea). Undo reverts it.
+  Export resolution > Print 300 DPI gives a print-ready image at exactly
+  the page size (a 6 x 9 page is 1800 x 2700 pixels). Use 600 DPI for
+  fine black-ink line work.
+
+Eras (period-authentic maps)
+  Era & style (top of the right-hand panel): click a period and the whole
+  map is restyled the way maps of that time were made: terrain drawing,
+  colouring, lettering, frame, title, compass and scale. Undo reverts it.
+    Early nineteenth century (1800-1840): hachured hills, borders
+      hand-coloured, engraved lettering, latitude/longitude lines.
+    Between the wars (1919-1939): survey lithograph, hachures, neat line,
+      north arrow, red and yellow roads, chequered railways (L).
+    Modern: shaded relief, flat blue water, sans-serif lettering.
+  Also: Renaissance, Age of Enlightenment, Victorian, Mid-century, and
+  Fantasy illustrated. Fine-tune changes any single part afterwards.
+  Map & page > Subtitle adds a line under the title ("From the latest surveys,
+  1806"). Map & page > Map width sets the scale bar and graticule distances.
+  Tip for a series: keep one world file, apply each book's era, and save
+  a copy per book. Mountains and forests carry over; each era draws them
+  its own way.
+
+Black-and-white line art
+  Style > Colouring > Ink shows the map as one-colour ink line work while you
+  edit (pair it with Art style > Detailed). For the print file, set
+  Page & print > Export colour > Pure ink.
+
+Names along rivers and ranges
+  Text tool (T): drag instead of clicking, and the name follows your line.
+  Select a river and press "Name along river" to label it beside the water.
+
+Saving
+  The first Save asks where to put the atlas. After that, Save (or Ctrl+S)
+  writes over that same file each time; the Save button names it.
+  Ctrl+Shift+S, Shift-click on Save, or "Save as..." in Maps picks a new
+  file. An atlas you Open saves back to the file it came from.
+  (Firefox and Safari can't do this, so there each Save downloads a copy.)
+
+Pictures of places
+  Click a town, city, castle, ruin or landmark with Select (V). Its menu
+  (and the Pictures panel on the right) has "Add pictures...". Click a
+  thumbnail to view it, add a caption, reorder, save it out or remove it.
+  Up to 12 per place, scaled down to save space. They're kept in the
+  atlas file and never print on the map.
+
+Borders and territories
+  P draws a border (dash & dot, dashed, dotted or solid).
+  N: drag around a realm to tint its land. Each new territory gets the
+  next of sixteen colours; only land is tinted, so your outline can
+  cross the sea.
+  Snapping (on by default): borders stop at the shore and join other
+  borders; a territory drawn beside a border or a neighbour follows its
+  edge exactly, and reaches the coast. Untick "Snap to coasts..." to
+  draw freely.
+  Contested ground: press N twice (or click Contested under Realms),
+  pick both claimants' colours, and drag around the disputed land. It is
+  striped in both colours.
+
+Opacity
+  Biomes (G): lower Opacity in the bar above the map to blend a biome softly into
+  what's there. Each new stroke builds on the last.
+  Markers (M): Opacity sets how faint new markers are. Select a placed
+  marker to change its opacity.
+
+Art style
+  Style > Line work: Detailed gives a finer, engraved look (thin lines,
+  hatched shading, rocky outlines, fine wave lines). Illustrated is the
+  bolder original. It's saved with each map.
+  For a true old-atlas look, pair Detailed with Style > Colouring > Old atlas
+  (sepia ink, muted land and sea, aged paper).
+
+Relief shading
+  Style > Relief shading gives the land soft hill-shading, lit from the
+  top left, so it has form between the icons. Mountains and hills raise
+  the ground around them. Slide to 0 to turn it off.
+
+Shapes
+  Markers (M): mountains, hills, pines and trees come in several shapes.
+  Pick one under Shape, or Mixed for a different shape on every stamp.
+  Select a placed one to change its shape; Redraw re-rolls a Mixed one.
+
+Size range
+  Markers (M): Size has Smallest and Largest sliders. Every marker you
+  place gets a random size in between, so dragging a mountain range or
+  forest gives a natural mix. Set both the same for one fixed size.
+
+Town symbols
+  Era & style > Town & site symbols: Pictures, Engraved signs (1700s-1800s
+  dots, circles and castle signs), Survey signs (1920s-60s) or Modern
+  icons. Each era sets its own; change it here to mix.
+
+Legend
+  Map & page > Add legend puts a key in a free corner, listing your territories,
+  border styles, railways and town symbols. Select a territory (click
+  near its outline) and give it a name so the legend shows it. Drag the
+  legend anywhere, or select it and press Delete.
+
+Tidy labels
+  Map & page > Tidy labels moves names off each other, off town
+  symbols, and off the compass, scale bar, legend and title. It runs
+  automatically when a new map is generated. Undo puts the names back.
+  Name along river picks the less crowded bank. Select any label and
+  tick "Paper halo behind letters" to make it stand out from the map.
+
+Battle maps
+  Press K (Draw movement arrow) and drag along a line of march; the head
+  goes where you stop. Pick Advance or Withdrawal and the force's colour.
+  Select an arrow and name it ("Valorran movements") for the legend.
+  Military units are in the Marker tool: Infantry, Cavalry, Artillery,
+  Armour, Medical and Headquarters, drawn as standard unit signs. Choose
+  the force colour, the unit size (company I, battalion II, regiment III,
+  brigade X...) and a designation written beside the sign.
+  Give each force's positions a territory with the same name, so the
+  legend explains the colours.
+
+The Ruin of Nations atlas
+  the-ruin-of-nations.json holds all your maps in one file: Eladria (the
+  world), Trivera, the battle maps, the Cognitia region map (placed at
+  COGNITIA on Eladria) and the Verimere city plan (placed at Verimere on
+  the Cognitia map). Open it, then:
+   - click Maps (top bar) to see every map, rename, duplicate or delete;
+   - double-click a place or realm name with a small badge to open its map;
+   - use the trail beside the map name (or Alt + Up arrow) to go back.
+  The single-map files are still here too; opening one adds it to the
+  atlas you have open. Maps of the earlier Frostmyr world are kept in the
+  "older (Frostmyr world)" folder.
+
+Roads
+  O, then pick Country road, Highway or Track (or, on a town plan, Main
+  street, Street or Lane). Draw freely: when you let go, the wobble is
+  smoothed out and the road's ends join any road you started or ended
+  near. Each period draws roads its own way (ochre on fantasy maps,
+  double ink lines on engraved ones, red and yellow on survey sheets).
+
+Railways
+  L (Lay railway). Click each stop along the line; the corners become
+  smooth curves. Double-click or press Enter to finish. Backspace takes
+  back the last stop, Esc abandons the line. In the panel: single or
+  double track, Gentle / Standard / Tight curves, and a station at each
+  end. Start or finish near an existing line to make a junction.
+
+Town plans, site maps and battle maps from a place
+  With Select (V), click a town, city, castle, temple, ruin, cave,
+  landmark or battle site. A menu pops up beside it: open a map you
+  already made of that place, or make a Village / Town / City plan, a
+  Site map (ruins, wells, caves and other places of interest, shown
+  close up), or a Battle map. Esc or a click elsewhere closes it. The
+  same choices are in the panel under "Maps of this place". The new map is named after the
+  place, styled like the map it came from, and linked to it. A small
+  locator inset shows where it lies; switch it off or move it under
+  "In the atlas".
+  Click a realm's name (such as COGNITIA) on a world map for a Region
+  map: that part of the world enlarged, its neighbours still named.
+  Save keeps the whole atlas in one file. Use "Save on its own" in the
+  Maps list to share a single map.

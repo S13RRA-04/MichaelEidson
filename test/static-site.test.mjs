@@ -7,6 +7,9 @@ const lorePath = new URL("../author-site/dist/lore/index.html", import.meta.url)
 const eladriaPath = new URL("../author-site/dist/eladria/index.html", import.meta.url);
 const eladriaScriptPath = new URL("../author-site/dist/eladria/eladria.js", import.meta.url);
 const stylesPath = new URL("../author-site/dist/styles.css", import.meta.url);
+const robotsPath = new URL("../author-site/dist/robots.txt", import.meta.url);
+const sitemapPath = new URL("../author-site/dist/sitemap.xml", import.meta.url);
+const llmsPath = new URL("../author-site/dist/llms.txt", import.meta.url);
 
 test("homepage exposes the real contact address and lore journey", async () => {
   const html = await readFile(homePath, "utf8");
@@ -19,6 +22,33 @@ test("homepage exposes the real contact address and lore journey", async () => {
   assert.match(html, /The Ruin of Nations/);
   assert.match(html, /tentatively titled/i);
   assert.doesNotMatch(html, /newsletter|mailing list|subscribe/i);
+});
+
+test("search and AI discovery signals describe the author, book, and canonical pages", async () => {
+  const [home, lore, eladria, robots, sitemap, llms] = await Promise.all([
+    readFile(homePath, "utf8"),
+    readFile(lorePath, "utf8"),
+    readFile(eladriaPath, "utf8"),
+    readFile(robotsPath, "utf8"),
+    readFile(sitemapPath, "utf8"),
+    readFile(llmsPath, "utf8")
+  ]);
+
+  for (const html of [home, lore, eladria]) {
+    assert.match(html, /name="robots" content="index, follow, max-image-preview:large/);
+    assert.match(html, /type="application\/ld\+json"/);
+    assert.match(html, /https:\/\/michaeleidson\.com\/#author/);
+  }
+  assert.match(home, /"@id": "https:\/\/michaeleidson\.com\/#book"/);
+  assert.match(home, /"@type": "BookSeries"/);
+  assert.match(home, /"@type": "ReadAction"/);
+  assert.match(home, /adult epic fantasy novel with a frontier setting/i);
+  assert.match(robots, /User-agent: OAI-SearchBot[\s\S]*Allow: \/[\s\S]*Sitemap: https:\/\/michaeleidson\.com\/sitemap\.xml/);
+  for (const url of ["https://michaeleidson.com/", "https://michaeleidson.com/eladria/", "https://michaeleidson.com/lore/"]) {
+    assert.match(sitemap, new RegExp(`<loc>${url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</loc>`));
+  }
+  assert.match(llms, /The Mercy of Ruin/);
+  assert.match(llms, /emotion-powered magic system called Emonancy/);
 });
 
 test("Eladria explorer exposes an interactive map, artifacts, and spoiler-light characters", async () => {
