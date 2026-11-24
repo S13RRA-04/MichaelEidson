@@ -80,6 +80,7 @@ test("Eladria explorer exposes an interactive map, artifacts, and spoiler-light 
   assert.match(html, /zions-vale\.png/);
   assert.match(script, /havenbrook\.jpg/);
   assert.match(script, /Havenbrook beside its river, rail depot, civic square, and mountain roads/);
+  assert.match(script, /south of Brima Bastia and north of Zion's Vale/);
   assert.match(script, /respus\.jpg/);
   assert.match(script, /Respus, a pilgrim town above an abandoned mountain quarry with travelers, stables, and a stream/);
   assert.match(script, /Aperito's terraced vineyards, busy river quays, stone bridges, and hilltop citadel/);
@@ -95,6 +96,8 @@ test("Eladria explorer exposes an interactive map, artifacts, and spoiler-light 
   assert.match(script, /divinae\.jpg/);
   assert.match(script, /Divinae's gilded domed sanctuary overlooking a ceremonial square in Sanctaria/);
   assert.match(html, /data-location="zions-vale"/);
+  assert.match(html, /Southeastern Valorra/);
+  assert.match(html, /frontier settlement south of Havenbrook/);
   assert.match(html, /--x:58\.15%;--y:66\.07%/);
   assert.match(html, /Select a location symbol/);
   assert.match(html, /--x:43\.11%;--y:41\.16%/);
@@ -150,6 +153,7 @@ test("Eladria explorer exposes an interactive map, artifacts, and spoiler-light 
   assert.match(script, /13\.32%/);
   assert.match(script, /\.\/dom-mendacium\.jpg/);
   assert.match(script, /Dom'Mendacium, a ruined fortress beyond twin bridges/);
+  assert.match(script, /between the Oasis and Respus in the frozen northwestern heights/);
   assert.equal((script.match(/index: "\d{2} \/ 14"/g) || []).length, 14);
   assert.ok(html.indexOf('id="map"') < html.indexOf('id="characters"'));
   assert.ok(html.indexOf('id="characters"') < html.indexOf('id="artifacts"'));
@@ -226,6 +230,13 @@ test("lore page contains published canon and no newsletter placeholder", async (
     assert.match(html, new RegExp(term));
   }
   assert.match(html, /Safe for new readers/);
+  assert.match(html, /Valorra[\s\S]*South and east of Trivera/);
+  assert.match(html, /Cognitia[\s\S]*West of Trivera/);
+  assert.match(html, /Sanctaria[\s\S]*North and east of Trivera/);
+  assert.match(html, /Trivera[\s\S]*Between the three nations/);
+  assert.match(html, /Dreamer's Oasis[\s\S]*Far northwest, beyond the Frostmyr/);
+  assert.doesNotMatch(html, /Valorra<\/h3><p class="entry__sub">The north and east/);
+  assert.doesNotMatch(html, /Sanctaria<\/h3><p class="entry__sub">The south/);
   assert.doesNotMatch(html, /newsletter|mailing list|subscribe/i);
 });
 
