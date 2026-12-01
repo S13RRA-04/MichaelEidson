@@ -25,6 +25,26 @@ test("homepage exposes the real contact address and lore journey", async () => {
   assert.doesNotMatch(html, /newsletter|mailing list|subscribe/i);
 });
 
+test("homepage and book page credit and link the verified external review", async () => {
+  const [home, book] = await Promise.all([
+    readFile(homePath, "utf8"),
+    readFile(bookPath, "utf8")
+  ]);
+  const reviewUrl = "https://authoranthonyavina.com/2026/11/30/the-mercy-of-ruin-by-michael-eidson-review/";
+
+  for (const html of [home, book]) {
+    assert.match(html, /id="reviews"/);
+    assert.match(html, /This is a visceral, compelling epic fantasy novel/);
+    assert.match(html, /Anthony Avina/);
+    assert.match(html, /10\/10 · November 30, 2026/);
+    assert.match(html, /receiving a free copy in exchange for a fair and honest review/);
+    assert.ok(html.includes(reviewUrl));
+  }
+  assert.match(book, /"@type": "Review"/);
+  assert.match(book, /"ratingValue": 10/);
+  assert.match(book, /"datePublished": "2026-11-30"/);
+});
+
 test("search and AI discovery signals describe the author, book, and canonical pages", async () => {
   const [home, book, lore, eladria, robots, sitemap, llms] = await Promise.all([
     readFile(homePath, "utf8"),
