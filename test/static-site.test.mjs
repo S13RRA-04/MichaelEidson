@@ -11,6 +11,7 @@ const robotsPath = new URL("../author-site/dist/robots.txt", import.meta.url);
 const sitemapPath = new URL("../author-site/dist/sitemap.xml", import.meta.url);
 const llmsPath = new URL("../author-site/dist/llms.txt", import.meta.url);
 const bookPath = new URL("../author-site/dist/books/the-mercy-of-ruin/index.html", import.meta.url);
+const goodreadsUrl = "https://www.goodreads.com/author/show/74128750.Michael_Eidson";
 
 test("homepage exposes the real contact address and lore journey", async () => {
   const html = await readFile(homePath, "utf8");
@@ -23,6 +24,17 @@ test("homepage exposes the real contact address and lore journey", async () => {
   assert.match(html, /The Ruin of Nations/);
   assert.match(html, /tentatively titled/i);
   assert.doesNotMatch(html, /newsletter|mailing list|subscribe/i);
+});
+
+test("every reader-facing page links the verified Goodreads author profile", async () => {
+  const pages = await Promise.all([homePath, bookPath, lorePath, eladriaPath].map((path) => readFile(path, "utf8")));
+
+  for (const html of pages) {
+    assert.ok(html.includes(`href="${goodreadsUrl}"`));
+    assert.match(html, />Goodreads<\/a>/);
+  }
+  assert.match(pages[0], new RegExp(`"${goodreadsUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
+  assert.match(pages[0], /rel="me noopener">Goodreads/);
 });
 
 test("homepage and book page credit and link the verified external review", async () => {
