@@ -37,6 +37,16 @@ test("every reader-facing page links the verified Goodreads author profile", asy
   assert.match(pages[0], /rel="me noopener">Goodreads/);
 });
 
+test("every reader-facing page uses the canonical Eightfold Covenant mark", async () => {
+  const [pages, mark] = await Promise.all([
+    Promise.all([homePath, bookPath, lorePath, eladriaPath].map((path) => readFile(path, "utf8"))),
+    readFile(new URL("../author-site/dist/eightfold-covenant-mark.png", import.meta.url))
+  ]);
+
+  for (const html of pages) assert.match(html, /eightfold-covenant-mark\.png/);
+  assert.ok(mark.byteLength > 1_000_000);
+});
+
 test("homepage and book page credit and link the verified external review", async () => {
   const [home, book] = await Promise.all([
     readFile(homePath, "utf8"),
@@ -273,8 +283,10 @@ test("lore page contains published canon and no newsletter placeholder", async (
 });
 
 const editorialStylesPath = new URL("../author-site/dist/editorial.css", import.meta.url);
+const homeStylesPath = new URL("../author-site/dist/home.css", import.meta.url);
+const siteThemeStylesPath = new URL("../author-site/dist/site-theme.css", import.meta.url);
 
-test("homepage and lore use the editorial stylesheet without the legacy script", async () => {
+test("editorial pages load the shared cinematic theme without the legacy script", async () => {
   const [home, lore, css] = await Promise.all([
     readFile(homePath, "utf8"),
     readFile(lorePath, "utf8"),
@@ -282,7 +294,9 @@ test("homepage and lore use the editorial stylesheet without the legacy script",
   ]);
 
   assert.match(home, /href="\.\/editorial\.css"/);
+  assert.match(home, /href="\.\/home\.css"/);
   assert.match(lore, /href="\.\.\/editorial\.css"/);
+  assert.match(lore, /href="\.\.\/site-theme\.css"/);
   // script.js expects legacy markup (#year, .nav-toggle) and throws without it.
   for (const html of [home, lore]) {
     assert.doesNotMatch(html, /script\.js/);
@@ -293,12 +307,15 @@ test("homepage and lore use the editorial stylesheet without the legacy script",
   assert.match(css, /\[hidden\] \{ display: none !important; \}/);
 });
 
-test("every class used by the editorial pages is defined in editorial.css", async () => {
-  const [home, lore, css] = await Promise.all([
+test("every class used by the editorial pages is defined in their stylesheets", async () => {
+  const [home, lore, editorialCss, homeCss, siteThemeCss] = await Promise.all([
     readFile(homePath, "utf8"),
     readFile(lorePath, "utf8"),
-    readFile(editorialStylesPath, "utf8")
+    readFile(editorialStylesPath, "utf8"),
+    readFile(homeStylesPath, "utf8"),
+    readFile(siteThemeStylesPath, "utf8")
   ]);
+  const css = `${editorialCss}\n${homeCss}\n${siteThemeCss}`;
   const used = new Set();
   for (const html of [home, lore]) {
     for (const [, list] of html.matchAll(/class="([^"]+)"/g)) {
