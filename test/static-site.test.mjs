@@ -37,14 +37,29 @@ test("every reader-facing page links the verified Goodreads author profile", asy
   assert.match(pages[0], /rel="me noopener">Goodreads/);
 });
 
-test("every reader-facing page uses the canonical Eightfold Covenant mark", async () => {
-  const [pages, mark] = await Promise.all([
+test("every reader-facing page uses optimized derivatives of the canonical mark", async () => {
+  const [pages, mark, navMark, favicon, touchIcon] = await Promise.all([
     Promise.all([homePath, bookPath, lorePath, eladriaPath].map((path) => readFile(path, "utf8"))),
-    readFile(new URL("../author-site/dist/eightfold-covenant-mark.png", import.meta.url))
+    readFile(new URL("../author-site/dist/eightfold-covenant-mark.png", import.meta.url)),
+    readFile(new URL("../author-site/dist/eightfold-covenant-mark-nav.png", import.meta.url)),
+    readFile(new URL("../author-site/dist/favicon-32.png", import.meta.url)),
+    readFile(new URL("../author-site/dist/apple-touch-icon.png", import.meta.url))
   ]);
 
-  for (const html of pages) assert.match(html, /eightfold-covenant-mark\.png/);
+  for (const html of pages) {
+    assert.match(html, /favicon-32\.png/);
+    assert.match(html, /apple-touch-icon\.png/);
+  }
+  assert.match(pages[0], /eightfold-covenant-mark-nav\.png/);
+  assert.match(pages[0], /eightfold-covenant-mark\.png/);
   assert.ok(mark.byteLength > 1_000_000);
+  assert.equal(navMark.readUInt32BE(16), 128);
+  assert.equal(navMark.readUInt32BE(20), 128);
+  assert.equal(favicon.readUInt32BE(16), 32);
+  assert.equal(favicon.readUInt32BE(20), 32);
+  assert.equal(touchIcon.readUInt32BE(16), 180);
+  assert.equal(touchIcon.readUInt32BE(20), 180);
+  assert.ok(navMark.byteLength < mark.byteLength / 20);
 });
 
 test("homepage and book page credit and link the verified external review", async () => {
